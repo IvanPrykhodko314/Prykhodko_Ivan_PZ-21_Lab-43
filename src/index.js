@@ -1,17 +1,17 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import todosReducer from './reducers/todosReducer.js';
+import shoppingReducer from './reducers/shoppingReducer.js';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+let todosState = todosReducer(undefined, {});
+todosState = todosReducer(todosState, { type: 'ADD_TODO', payload: 'Mark project as complete' });
+todosState = todosReducer(todosState, { type: 'ADD_TODO', payload: 'Read a book' });
+todosState = todosReducer(todosState, { type: 'TOGGLE_TODO', payload: 1 });
+todosState = todosReducer(todosState, { type: 'REMOVE_TODO', payload: 0 });
+console.log('Todos:', todosState);
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+let shoppingState = shoppingReducer(undefined, {});
+shoppingState = shoppingReducer(shoppingState, { type: 'ADD_ITEM', payload: 'Milk' });
+shoppingState = shoppingReducer(shoppingState, { type: 'ADD_ITEM', payload: 'Bread' });
+shoppingState = shoppingReducer(shoppingState, { type: 'ADD_ITEM', payload: 'Eggs' });
+shoppingState = shoppingReducer(shoppingState, { type: 'UPDATE_QUANTITY', payload: { index: 1, quantity: 3 } });
+shoppingState = shoppingReducer(shoppingState, { type: 'REMOVE_ITEM', payload: 0 });
+console.log('Shopping List:', shoppingState);
